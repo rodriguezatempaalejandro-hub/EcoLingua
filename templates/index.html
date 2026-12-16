@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoQuiz 305 | Alejandro Rodríguez Atempa</title>
+<link rel="stylesheet" href="/static/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg-glow"></div>
+<nav>
+  <div class="logo">🌱 Eco<span>Quiz 305</span></div>
+  <div class="nav-user">Alejandro Rodríguez Atempa • Grupo 305 • Maestra Rosy</div>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="badge">✦ EXAMEN INTERACTIVO • 3 PARCIALES • 35 PREGUNTAS</span>
+    <h1>Estudia y Gana<br><span class="verde">Puntos.</span></h1>
+    <p>Proyecto de HTML, CSS, JavaScript, Flask, SQLite / Neon, GitHub y Render. Contesta todas las preguntas de la materia y guarda tus puntos en la base de datos.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="irQuiz()">🎮 Empezar Examen</button>
+      <button class="btn-ghost" onclick="irComposta()">🌿 Composta</button>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>🏆 Tu Progreso</h3>
+    <div class="circle"><span id="puntosHero">0</span><small>PTS</small></div>
+    <p>Pregunta: <b id="numPregunta">1 / 35</b></p>
+    <p>Nivel: <b id="nivel">Principiante</b></p>
+    <div class="progress"><div id="barra"></div></div>
+    <p class="mini">Alejandro Rodríguez Atempa<br>Grupo 305</p>
+  </div>
+</header>
+
+<main>
+  <h2 class="section-title">📚 Vocabulario Bilingüe</h2>
+  <div class="grid">
+    {% for palabra in vocab %}
+    <div class="vocab-card"><span class="es">{{ palabra.es }}</span><span class="arrow">→</span><span class="en">{{ palabra.en }}</span></div>
+    {% endfor %}
+  </div>
+
+  <section class="card quiz-card" id="quiz">
+    <div class="quiz-top"><h2>🎮 Examen de la Materia</h2><span class="timer">⭐ <span id="puntos">0</span> pts</span></div>
+    <h3 id="pregunta">Cargando...</h3>
+    <div class="options" id="opciones"></div>
+    <p>Correctas: <b id="correctas">0</b> | Incorrectas: <b id="incorrectas">0</b></p>
+    <button class="btn-primary" onclick="guardarPuntos()">💾 Guardar en Base de Datos</button>
+    <div id="ranking"></div>
+  </section>
+
+  <section class="card composta-card" id="composta">
+    <h2>🌿 Mi Composta - La Química</h2>
+    <div class="composta-stats">
+      <div><b>30:1</b><span>Carbono / Nitrógeno</span></div>
+      <div><b>6.5 - 7.5</b><span>pH Ideal</span></div>
+      <div><b>40°-70°</b><span>Fase Termófila</span></div>
+    </div>
+    <p>Materia Orgánica + O₂ → CO₂ + H₂O + Humus + Calor</p>
+  </section>
+  <footer>Hecho por Alejandro Rodríguez Atempa • Grupo 305 • Maestra Rosy</footer>
+</main>
+
+<script>
+  const PREGUNTAS = {{ preguntas | tojson }};
+</script>
+<script src="/static/script.js"></script>
+</body>
+</html>
